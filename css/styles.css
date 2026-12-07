@@ -1,0 +1,460 @@
+:root {
+  --forest: #18382f;
+  --forest-deep: #102820;
+  --sand: #d8c6a2;
+  --orange: #bd633b;
+  --paper: #f5f2e9;
+  --ink: #1e2924;
+  --muted: #6e756d;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.site-header { height: 88px; padding: 0 6vw; display: flex; align-items: center; justify-content: space-between; background: var(--paper); position: relative; z-index: 10; }
+.brand { display: flex; flex-direction: column; line-height: 1; color: var(--forest); letter-spacing: .12em; }
+.brand-mark { font-weight: 900; font-size: 1.45rem; }
+.brand-subtitle { font-size: .57rem; letter-spacing: .32em; margin-top: 6px; }
+.main-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); font-size: .78rem; font-weight: 700; }
+.main-nav a { transition: color .2s; }
+.main-nav a:hover, .text-link:hover { color: var(--orange); }
+.nav-contact { border: 1px solid var(--forest); padding: 12px 18px; }
+.menu-toggle { display: none; border: 0; background: none; font-size: 1.6rem; color: var(--forest); }
+.hero { min-height: 660px; position: relative; display: flex; align-items: center; padding: 8vw; color: white; background: linear-gradient(110deg, rgba(10,31,24,.92), rgba(10,31,24,.48)), url('../assets/images/hero-placeholder.jpg') center/cover, var(--forest); }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,27,21,.45), transparent); pointer-events: none; }
+.hero-content { position: relative; max-width: 720px; }
+.eyebrow { color: var(--orange); font-size: .7rem; font-weight: 800; letter-spacing: .22em; }
+.hero .eyebrow { color: var(--sand); }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; letter-spacing: -.045em; }
+h1 { font-size: clamp(3.4rem, 7vw, 6.8rem); line-height: .98; margin: 22px 0; }
+h2 { font-size: clamp(2.8rem, 5vw, 5rem); line-height: 1.02; }
+h1 em, h2 em { color: var(--sand); font-weight: 400; }
+.hero-copy { max-width: 480px; line-height: 1.7; color: rgba(255,255,255,.82); }
+.button { display: inline-flex; align-items: center; gap: 28px; padding: 17px 22px; margin-top: 18px; font-size: .8rem; font-weight: 800; }
+.button-light { background: var(--sand); color: var(--forest-deep); }
+.button-dark { background: var(--forest); color: white; }
+.hero-note { position: absolute; right: 6vw; bottom: 38px; font-size: .65rem; letter-spacing: .2em; color: rgba(255,255,255,.7); }
+.section-wrap { padding: 110px 10vw; }
+.intro { max-width: 1000px; }
+.intro h2, .about h2, .gallery h2 { color: var(--forest); }
+.intro h2 em, .about h2 em, .gallery h2 em { color: var(--orange); }
+.intro-copy { max-width: 570px; margin-left: 34%; color: var(--muted); line-height: 1.8; }
+.feature-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 2px; background: var(--paper); }
+.feature-card { min-height: 490px; background: var(--forest); color: white; position: relative; display: flex; align-items: end; overflow: hidden; }
+.feature-main { min-height: 570px; }
+.feature-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.55); font-size: .68rem; letter-spacing: .16em; background: linear-gradient(145deg, #476353, #203d32 65%, #172e26); }
+.card-caption { position: relative; width: 100%; padding: 34px; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+.card-caption span { color: var(--sand); font-size: .65rem; letter-spacing: .18em; }
+.card-caption h3 { font: 2.2rem Georgia, serif; margin: 12px 0; }
+.card-caption p { color: rgba(255,255,255,.75); line-height: 1.6; font-size: .88rem; max-width: 330px; margin-bottom: 0; }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; align-items: center; background: #e9e5d9; }
+.about-copy { color: var(--muted); line-height: 1.85; max-width: 500px; }
+.text-link { display: inline-block; margin-top: 15px; color: var(--forest); font-weight: 800; border-bottom: 1px solid var(--orange); padding-bottom: 8px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+.section-heading > p { color: var(--muted); max-width: 260px; line-height: 1.7; }
+.gallery-placeholder { min-height: 300px; margin-top: 30px; display: grid; place-items: center; background: #d9d5c9; color: #6d746b; letter-spacing: .16em; font-size: .7rem; }
+.contact { padding: 100px 10vw; text-align: center; color: white; background: var(--forest); }
+.contact .eyebrow { color: var(--sand); }
+.contact h2 em { color: var(--sand); }
+.contact > p:not(.eyebrow) { color: rgba(255,255,255,.7); }
+.site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 30px 6vw; font-size: .72rem; color: var(--muted); }
+.footer-brand { color: var(--forest); }
+.site-footer p { margin: 0; }
+@media (max-width: 900px) {
+  .menu-toggle { display: block; }
+  .main-nav { display: none; position: absolute; top: 88px; left: 0; right: 0; padding: 24px 6vw; background: var(--paper); flex-direction: column; align-items: stretch; gap: 20px; box-shadow: 0 12px 18px rgba(0,0,0,.08); }
+  .main-nav.open { display: flex; }
+  .nav-contact { text-align: center; }
+  .feature-grid { grid-template-columns: 1fr 1fr; }
+  .feature-main { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .site-header { height: 76px; }
+  .main-nav { top: 76px; }
+  .hero { min-height: 590px; padding: 12vw 7vw; }
+  .hero-note { left: 7vw; right: auto; font-size: .55rem; }
+  .section-wrap { padding: 75px 7vw; }
+  .intro-copy { margin: 25px 0 0; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature-card, .feature-main { min-height: 420px; grid-column: auto; }
+  .about { grid-template-columns: 1fr; gap: 15px; }
+  .section-heading { display: block; }
+  .gallery-placeholder { min-height: 220px; }
+  .contact { padding: 80px 7vw; }
+  .site-footer { align-items: flex-start; flex-direction: column; padding: 28px 7vw; }
+}
+/* =================================
+   VATARIQ ADVENTURES SECTION
+================================= */
+
+.adventures {
+    background: var(--paper);
+}
+
+.adventure-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.adventure-card {
+    background: white;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.adventure-card:hover {
+    transform: translateY(-8px);
+}
+
+.adventure-image {
+    height: 300px;
+    background: linear-gradient(
+        145deg,
+        #526c58,
+        #243f32
+    );
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.adventure-image span {
+    color: white;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.adventure-info {
+    padding: 28px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+}
+
+.adventure-info h3 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: var(--forest);
+    margin-bottom: 12px;
+}
+
+.adventure-info p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.adventure-info a {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.adventure-info a:hover {
+    color: var(--forest);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    .adventure-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .adventure-image {
+        height: 250px;
+    }
+}  /* ================================
+   ABOUT VATARIQ SECTION
+================================ */
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+    background: #e9e5d9;
+}
+
+.about-image {
+    min-height: 520px;
+    background: linear-gradient(
+        145deg,
+        #526c58,
+        #203d32
+    );
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+}
+
+.about-image span {
+    color: white;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.about-content h2 {
+    color: var(--forest);
+    margin: 20px 0 25px;
+}
+
+.about-content h2 em {
+    color: var(--orange);
+}
+
+.about-content > p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.about-content .text-link {
+    margin-top: 15px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-image {
+        min-height: 350px;
+    }
+
+}/* ================================
+   VATARIQ PHOTO GALLERY
+================================ */
+
+.gallery-section {
+    background: var(--paper);
+}
+
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 45px;
+}
+
+.gallery-heading h2 {
+    color: var(--forest);
+    margin-top: 15px;
+}
+
+.gallery-heading h2 em {
+    color: var(--orange);
+}
+
+.gallery-heading > p {
+    max-width: 260px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 230px;
+    gap: 15px;
+}
+
+.gallery-item {
+    background: linear-gradient(
+        145deg,
+        #526c58,
+        #203d32
+    );
+
+    display: flex;
+    align-items: flex-end;
+    padding: 22px;
+
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.02);
+}
+
+.gallery-item span {
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.gallery-large {
+    grid-row: span 2;
+    min-height: 475px;
+}
+
+.gallery-item:nth-child(2) {
+    background: linear-gradient(145deg, #657563, #354b3d);
+}
+
+.gallery-item:nth-child(3) {
+    background: linear-gradient(145deg, #8a795d, #3f4938);
+}
+
+.gallery-item:nth-child(4) {
+    background: linear-gradient(145deg, #52665c, #293b32);
+}
+
+.gallery-item:nth-child(5) {
+    background: linear-gradient(145deg, #9b8061, #465343);
+}
+
+/* MOBILE GALLERY */
+
+@media (max-width: 768px) {
+
+    .gallery-heading {
+        display: block;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 190px;
+    }
+
+    .gallery-large {
+        grid-row: span 2;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-large {
+        grid-row: span 1;
+    }
+
+}/* ================================
+   VATARIQ CONTACT & BOOKING
+================================ */
+
+.contact-section {
+    padding: 110px 10vw;
+    background: #e9e5d9;
+}
+
+.contact-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 65px;
+}
+
+.contact-heading h2 {
+    color: var(--forest);
+    font-size: clamp(3rem, 5vw, 5rem);
+    margin: 20px 0;
+}
+
+.contact-heading h2 em {
+    color: var(--orange);
+}
+
+.contact-heading > p:last-child {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.contact-form-container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 50px;
+}
+
+#booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    color: var(--forest);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dedbd1;
+    background: #faf9f5;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--forest);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.submit-button {
+    padding: 18px 25px;
+    background: var(--forest);
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.submit-button:hover {
+    background: var(--orange);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .contact-section {
+        padding: 75px 7vw;
+    }
+
+    .contact-form-container {
+        padding: 25px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+}
